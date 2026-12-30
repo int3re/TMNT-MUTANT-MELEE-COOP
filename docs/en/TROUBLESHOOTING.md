@@ -126,7 +126,7 @@ Steam friends. The list refreshes by itself every few seconds.
 
 **Something is written after the host's name in the list.**
 - «ДРУГАЯ ВЕРСИЯ MELEENET» (another version of meleenet) — you and the host have different network
-  protocols, and such a game cannot be chosen. Versions 0.3.0 (protocol 3), 0.2.0 (protocol 2) and 0.1.x
+  protocols, and such a game cannot be chosen. Versions 0.3.x (protocol 3), 0.2.0 (protocol 2) and 0.1.x
   (protocol 1) do not play with each other: both update.
 - «ДРУГОЙ ZTMNT.EXE» (another ztmnt.exe) — different editions of the game; such a game cannot be chosen.
 - «ИДЕТ ИГРА» (a game is going on) — that game is being played, but it can be chosen: you come into it

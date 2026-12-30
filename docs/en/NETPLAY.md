@@ -311,13 +311,14 @@ start-up. No new process is needed for it
 
 | Versions of the mod | Network protocol | Play together |
 |---|---|---|
-| 0.3.0 | 3 | with 0.3.0 only |
+| 0.3.0 – 0.3.1 | 3 | play together |
 | 0.2.0 | 2 | with 0.2.0 only |
 | 0.1.0 – 0.1.1 | 1 | with each other — yes |
 
-Version 0.3.0 does not play with versions 0.2.0 and 0.1.x, nor 0.2.0 with 0.1.x: the protocol is another one,
-and every player has to update. The host refuses a guest with another version, and the guest reads why at the
-bottom of the screen.
+If the protocols differ, the host refuses the connection. The guest sees the reason at the bottom of the screen.
+
+In the lab, a guest running 0.3.0 joined a host running 0.3.1 by address. Their simulation logs matched
+for all 2600 frames, including a fight.
 
 Version 0.1.1 with version 0.1.0 was checked in the lab: a network game with 0.1.1 as the host and 0.1.0 as
 the guest stayed the same on both for 2500 frames, a fight included.

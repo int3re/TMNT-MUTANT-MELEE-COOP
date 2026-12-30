@@ -167,6 +167,7 @@ game's files in them are hard links, and a copy has of its own only the settings
 
 | Script | What it does |
 |---|---|
+| `check_widescreen.py [3840x2160]` | checks brightness across the entire frame in menus and fights, plus the transition fade. Defaults to 1280×720 and 1680×720. The off-screen borderless window uses the requested resolution so a smaller monitor can test 4K |
 | `run_one.py <frames> "<script>" [key=value …]` | one copy with a script of presses; `--shots 300,600` saves pictures of those frames, `--sheet <file.png>` puts them on one sheet |
 | `run_twice.py <frames> "<script>"` | two copies play one and the same script at the same time: are their frame logs the same? The script's frames count from the main menu: the mod enters it anew with the clock and the random numbers reset. `--pre-b "<script>"` gives the second copy another history before that moment. With `epoch_boot=1` both copies are put back to their start instead — the way a session begins: `run_twice.py … epoch_boot=1 --pre-b "<script>"` compares a copy with a past against a fresh one |
 | `diverge.py` | after `run_twice.py`: where the copies parted and, if the run had `rng_trace`, the first random number that differs, with the addresses of those who drew it |

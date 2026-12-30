@@ -10,6 +10,7 @@ only on versions with the same one. Version 0.1.0 was not published; the first p
 
 | Version | Launcher | Protocol | Date | In a line |
 |---|---|---|---|---|
+| [0.3.1](#031) | 1.3.1 | 3 | 30 Dec 2026 | fixed translucent side bands on wide screens |
 | [0.3.0](#030) | 1.3.0 | 3 | 24 Nov 2026 | a network game begins inside the running game, no windows closing; players' names over the fighters; the story together to its end |
 | [0.2.0](#020) | 1.2.0 | 2 | 24 Nov 2026 | the story together; coming into a running game; anybody's pause; frame skipping; a real 4 and 6 |
 | [0.1.1](#011) | 1.1.0 | 1 | 24 Nov 2026 | menus fill a wide frame; the launcher has a look of its own and updates the mod and itself |
@@ -19,9 +20,17 @@ Who plays with whom over the network:
 
 | Versions | Protocol | Together |
 |---|---|---|
-| 0.3.0 | 3 | with 0.3.0 only; does not play with 0.2.0 or 0.1.x |
+| 0.3.0 – 0.3.1 | 3 | play together |
 | 0.2.0 | 2 | with 0.2.0 only; does not play with 0.1.x |
 | 0.1.0 – 0.1.1 | 1 | play with each other |
+
+## 0.3.1
+
+Fixed [translucent side bands](https://github.com/int3re/TMNT-MUTANT-MELEE-COOP/issues/1).
+Brightness now applies across the whole picture in menus and fights. On displays wider than 16:9,
+scene transitions fade all the way to both edges. The optional black bars for 4:3 stay black.
+
+Launcher 1.3.1. Network protocol 3, compatible with mod version 0.3.0.
 
 ## 0.3.0
 

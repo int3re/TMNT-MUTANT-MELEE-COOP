@@ -33,6 +33,7 @@ int g_bar_frames = 0;
 unsigned g_shot_frame = 0;         // a game frame whose picture is to be saved at the next Present
 DWORD g_aniso = 0;
 float g_ui_scale = 1.0f;         // how much narrower the game draws 2D in a wide picture
+bool g_drew_menu_bars = false;   // keep the optional black bars black through this frame's brightness pass
 unsigned g_rt_calls = 0, g_rt_failed = 0;  // render targets set / refused by the device
 
 bool windowed() { return g_cfg.mode != Config::Mode::Game; }
@@ -66,7 +67,12 @@ RECT placement(int fw, int fh) {
   } else {
     r = mi.rcMonitor;
   }
-  if (g_cfg.offscreen) OffsetRect(&r, -32000 - r.left, -32000 - r.top);
+  if (g_cfg.offscreen) {
+    // RenderWare clips the viewport to the client area. A borderless lab window can stand in for
+    // a larger monitor (e.g. a 4K capture on a 1080p desktop) without changing the display mode.
+    if (g_cfg.mode == Config::Mode::Borderless && fw > 0 && fh > 0) r = RECT{0, 0, fw, fh};
+    OffsetRect(&r, -32000 - r.left, -32000 - r.top);
+  }
   return r;
 }
 
@@ -307,6 +313,7 @@ void save_shot(void* dev, unsigned frame) {
 
 HRESULT WINAPI hkPresent(void* dev, const RECT* src, const RECT* dst, HWND wnd, const RGNDATA* dirty) {
   if (dev != g_dev) return oPresent(dev, src, dst, wnd, dirty);
+  g_drew_menu_bars = false;
   unsigned f = ++g_frames;
   if (f == 1 || f == 60) LOGI("video: %u pictures shown", f);
   if (f % 1800 == 0) {  // (and how fast: what a player's log has to say about a game that "lags")
@@ -552,7 +559,33 @@ int __cdecl hkPickVideoMode(int* w, int* h, int* depth) {
 // backgrounds are drawn over the whole frame all the same, so without the bars a menu fills a wide screen.
 Void_t oMenuBars = nullptr;
 void __cdecl hkMenuBars() {
-  if (g_cfg.menu_bars || !windowed()) oMenuBars();
+  if (g_cfg.menu_bars || !windowed()) {
+    oMenuBars();
+    g_drew_menu_bars = true;
+  }
+}
+
+// The last brightness pass is a translucent white or black rectangle, narrowed like any other
+// 2D element to 4:3. The transition fade already covers 16:9, but stops short on wider displays.
+// Extend just these two draws to the same bounds as the game's black sheet (see set_shape).
+void __cdecl draw_screen_layer(float x, float y, float w, float h, const void* colour) {
+  float width = patch::read<float>(game::kBlackSheetWidth);
+  if (!g_drew_menu_bars && w < width) {
+    x = patch::read<float>(game::kBlackSheetLeft);
+    w = width;
+  }
+  using Draw_t = void(__cdecl*)(float, float, float, float, const void*);
+  reinterpret_cast<Draw_t>(game::kDrawSolidQuad)(x, y, w, h, colour);
+}
+
+void patch_screen_layer(const char* name, uintptr_t site) {
+  // Verify the whole CALL, including its original destination, before redirecting it.
+  uint8_t expected[5] = {0xE8}, call[5] = {0xE8};
+  uint32_t original = game::kDrawSolidQuad - (site + 5);
+  uint32_t replacement = reinterpret_cast<uintptr_t>(&draw_screen_layer) - (site + 5);
+  memcpy(expected + 1, &original, 4);
+  memcpy(call + 1, &replacement, 4);
+  patch::replace(name, site, expected, call, sizeof(call));
 }
 
 // The story's map in wide menus. The mode draws the map as one big quad and lays four dim strips of the
@@ -748,6 +781,10 @@ void install(const Config& cfg) {
   patch::hook("the game's choice of a video mode", game::kPickVideoMode, (void*)&hkPickVideoMode, (void**)&oPickVideoMode);
   patch::hook("the game's window", game::kMakeWindow, (void*)&hkMakeWindow, (void**)&oMakeWindow);
   patch::hook("the menus' side bars", game::kMenuBars, (void*)&hkMenuBars, (void**)&oMenuBars);
+  if (windowed() && cfg.wide) {
+    patch_screen_layer("full-width brightness", game::kBrightnessQuadCall);
+    patch_screen_layer("full-width transition fade", game::kFadeQuadCall);
+  }
   patch::hook("the frame around the story's map", game::kMapFrame, (void*)&hkMapFrame, (void**)&oMapFrame);
   if (HMODULE winmm = LoadLibraryA("winmm.dll"))
     if (auto begin = reinterpret_cast<UINT(WINAPI*)(UINT)>(GetProcAddress(winmm, "timeBeginPeriod"))) begin(1);

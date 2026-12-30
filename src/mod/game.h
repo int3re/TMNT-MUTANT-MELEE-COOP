@@ -136,6 +136,9 @@ constexpr uintptr_t kUiScaleX = 0x00583B50;       // float 0.75
 constexpr uintptr_t kTextScreenWidth = 0x00583B54;  // float 1.3333
 constexpr uintptr_t kBlackSheetWidth = 0x00583B58;  // float 1.3333
 constexpr uintptr_t kBlackSheetLeft = 0x00583B5C;   // float -0.1667
+constexpr uintptr_t kDrawSolidQuad = 0x0040A0A0;    // void __cdecl(x, y, w, h, colour*)
+constexpr uintptr_t kBrightnessQuadCall = 0x00407C69;  // windowed brightness, x = 0, width = 1
+constexpr uintptr_t kFadeQuadCall = 0x004051B0;        // mode transition, x = -0.17, width = 1.34
 constexpr uintptr_t kMenuBars = 0x0040AB90;       // void __cdecl(): the two bars
 constexpr uintptr_t kBarWidthImm1 = 0x0040ABC6;   // float immediate 0.17: the left bar's width
 constexpr uintptr_t kBarLeftImm = 0x0040ABCD;     // float immediate -0.17: the left bar's x

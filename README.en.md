@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <img alt="version 0.3.0" src="https://img.shields.io/badge/version-0.3.0-2E86E8">
-  <img alt="launcher 1.3.0" src="https://img.shields.io/badge/launcher-1.3.0-F28C1E">
+  <img alt="version 0.3.1" src="https://img.shields.io/badge/version-0.3.1-2E86E8">
+  <img alt="launcher 1.3.1" src="https://img.shields.io/badge/launcher-1.3.1-F28C1E">
   <img alt="network protocol 3" src="https://img.shields.io/badge/network%20protocol-3-blue">
   <img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4">
   <img alt="2–4 players" src="https://img.shields.io/badge/players-2–4-4BCB3C">
@@ -335,7 +335,7 @@ All the documentation is also **[in Russian](docs/README.md)**.
 
 ## Versions and compatibility
 
-The current version of the mod is **0.3.0**, of the launcher — **1.3.0**. The launcher shows the version of the
+The current mod version is **0.3.1** and the launcher version is **1.3.1**. The launcher shows the version of the
 mod in the game's folder.
 
 In a network game everyone must have a version of the mod with the same network protocol: the game must run the
@@ -343,7 +343,7 @@ same on every PC, so any change in its course changes the protocol too.
 
 | Versions of the mod | Protocol | Play together |
 |---|---|---|
-| 0.3.0 | 3 | with 0.3.0 only: it does not play with 0.2.0 or 0.1.x, every player has to update |
+| 0.3.0 – 0.3.1 | 3 | play together |
 | 0.2.0 | 2 | with 0.2.0 only |
 | 0.1.0 – 0.1.1 | 1 | with each other — yes |
 
